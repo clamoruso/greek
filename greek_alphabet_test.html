@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Esercizi Alfabeto Greco</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 10px; background: #f0f2f5; margin: 0; }
+    h1, h2 { text-align: center; font-size: 1.5em; }
+    .card { background: white; padding: 12px; margin: 8px auto; border-radius: 10px; max-width: 100%; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+    .letter { font-size: 1.6em; font-weight: bold; margin-bottom: 8px; text-align: center; }
+    input { font-size: 1em; padding: 8px; margin: 5px 0; width: 100%; box-sizing: border-box; }
+    button { padding: 12px; margin: 10px 0; width: 100%; font-size: 1em; cursor: pointer; border: none; border-radius: 6px; background: #4CAF50; color: white; }
+    .feedback { margin-top: 5px; font-weight: bold; text-align: center; }
+    .correct { color: green; }
+    .wrong { color: red; }
+  </style>
+</head>
+<body>
+  <h1>Test Alfabeto Greco</h1>
+
+  <h2>Scrivi il nome</h2>
+  <div id="quiz"></div>
+  <button onclick="checkAnswers()">Verifica Risposte</button>
+  <button onclick="nextSession()">Prossima Sessione</button>
+
+  <h2>Scrivi il simbolo</h2>
+  <div id="quizSymbol"></div>
+  <button onclick="checkSymbols()">Verifica Risposte</button>
+  <button onclick="nextSymbolSession()">Prossima Sessione</button>
+
+  <script>
+    const questions = [
+      { greek: "Α α", answer: "alpha" },
+      { greek: "Β β", answer: "beta" },
+      { greek: "Γ γ", answer: "gamma" },
+      { greek: "Δ δ", answer: "delta" },
+      { greek: "Ε ε", answer: "epsilon" },
+      { greek: "Ζ ζ", answer: "zeta" },
+      { greek: "Η η", answer: "eta" },
+      { greek: "Θ θ", answer: "theta" },
+      { greek: "Ι ι", answer: "iota" },
+      { greek: "Κ κ", answer: "kappa" },
+      { greek: "Λ λ", answer: "lambda" },
+      { greek: "Μ μ", answer: "mu" },
+      { greek: "Ν ν", answer: "nu" },
+      { greek: "Ξ ξ", answer: "xi" },
+      { greek: "Ο ο", answer: "omicron" },
+      { greek: "Π π", answer: "pi" },
+      { greek: "Ρ ρ", answer: "rho" },
+      { greek: "Σ σ", answer: "sigma" },
+      { greek: "Τ τ", answer: "tau" },
+      { greek: "Υ υ", answer: "upsilon" },
+      { greek: "Φ φ", answer: "phi" },
+      { greek: "Χ χ", answer: "chi" },
+      { greek: "Ψ ψ", answer: "psi" },
+      { greek: "Ω ω", answer: "omega" }
+    ];
+
+    function shuffle(array) {
+      return array.sort(() => Math.random() - 0.5);
+    }
+
+    function loadSession() {
+      const quiz = document.getElementById('quiz');
+      quiz.innerHTML = '';
+      const sessionQuestions = shuffle([...questions]).slice(0, 5);
+      sessionQuestions.forEach((q, i) => {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.innerHTML = `
+          <div class="letter">${q.greek}</div>
+          <input type="text" id="q${i}" placeholder="Nome della lettera...">
+          <div id="f${i}" class="feedback"></div>
+        `;
+        quiz.appendChild(div);
+      });
+      window.sessionQuestions = sessionQuestions;
+    }
+
+    function checkAnswers() {
+      window.sessionQuestions.forEach((q, i) => {
+        const user = document.getElementById(`q${i}`).value.trim().toLowerCase();
+        const feedback = document.getElementById(`f${i}`);
+        if(user === q.answer) {
+          feedback.textContent = "✔ Corretto!";
+          feedback.className = "feedback correct";
+        } else {
+          feedback.textContent = `✘ Giusto: ${q.answer}`;
+          feedback.className = "feedback wrong";
+        }
+      });
+    }
+
+    function nextSession() { loadSession(); }
+
+    function loadSymbolSession() {
+      const quiz = document.getElementById('quizSymbol');
+      quiz.innerHTML = '';
+      const sessionQuestions = shuffle([...questions]).slice(0, 5);
+      sessionQuestions.forEach((q, i) => {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.innerHTML = `
+          <div class="letter">Scrivi la lettera greca: <b>${q.answer}</b></div>
+          <input type="text" id="s${i}" placeholder="Inserisci simbolo (es: ω)">
+          <div id="fs${i}" class="feedback"></div>
+        `;
+        quiz.appendChild(div);
+      });
+      window.symbolQuestions = sessionQuestions;
+    }
+
+    function checkSymbols() {
+      window.symbolQuestions.forEach((q, i) => {
+        const user = document.getElementById(`s${i}`).value.trim();
+        const feedback = document.getElementById(`fs${i}`);
+        if(user.includes(q.greek.split(' ')[0]) || user.includes(q.greek.split(' ')[1])) {
+          feedback.textContent = "✔ Corretto!";
+          feedback.className = "feedback correct";
+        } else {
+          feedback.textContent = `✘ Giusto: ${q.greek}`;
+          feedback.className = "feedback wrong";
+        }
+      });
+    }
+
+    function nextSymbolSession() { loadSymbolSession(); }
+
+    // inizializza
+    loadSession();
+    loadSymbolSession();
+  </script>
+</body>
+</html>
